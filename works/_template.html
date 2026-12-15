@@ -12,12 +12,8 @@
   <link rel="stylesheet" href="../css/gallery.css">
   <link rel="stylesheet" href="../css/detail.css">
 </head>
-<!-- 新しい作品の追加手順:
-     1) このファイルを works/作品ID.html としてコピー
-     2) data-work-id と data-category を作品に合わせて書き換え
-     3) data/works.json に同じ id の作品を追加
--->
-<body data-page="work" data-category="games" data-work-id="ここに作品IDを書く（data/works.json の "id" と同じ値）" data-root="../">
+<!-- 管理画面(admin/)が作品詳細ページを生成するためのひな形です。{{...}} の部分は自動で置き換えられます。 -->
+<body data-page="work" data-category="{{CATEGORY}}" data-work-id="{{WORK_ID}}"id" と同じ値）" data-root="../">
   <a class="skip-link" href="#main">本文へスキップ</a>
   <header id="site-header"></header>
   <main id="main">
