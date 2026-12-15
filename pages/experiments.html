@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXPERIMENTS ／ 実験・試作品 — DIGITAL PLAYGROUND</title>
+  <meta name="description" content="完成品ではない試作や技術検証の記録です。公開ステータスで完成作品と区別しています。">
+  <meta name="theme-color" content="#111827">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/gallery.css">
+</head>
+<body data-page="experiments" data-category="experiments" data-root="../">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header"></header>
+  <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">03 / EXPERIMENTS</p>
+          <h1 class="page-hero__title">EXPERIMENTS</h1>
+          <p class="page-hero__sub">実験・試作品。完成品ではない試作や技術検証の記録です。公開ステータスで完成作品と区別しています。</p>
+        </div>
+      </section>
+      <section class="gallery">
+        <div class="container">
+          <div class="gallery-tools">
+            <div class="filter-bar" id="filter-bar" role="group" aria-label="ジャンルで絞り込み"></div>
+            <p class="works-count" id="works-count" aria-live="polite"></p>
+          </div>
+          <div class="works-grid" id="works-grid" aria-live="polite"><p class="loading" style="color:var(--color-text-sub)">LOADING…</p></div>
+        </div>
+      </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <noscript><p style="padding:1rem;text-align:center;color:#94A3B8">このサイトの表示にはJavaScriptが必要です。</p></noscript>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/works.js" defer></script>
+</body>
+</html>
