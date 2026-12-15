@@ -38,9 +38,41 @@ var SITE = {
 ```
 `pages/about.html` の「使用技術」「プロフィール文」「制作方針」はひな形です。**実際に使った技術だけを残し**、自分の言葉に書き換えてください。
 
-## 3. 作品の追加方法
+## 3. 管理画面で作品・記事を登録・編集・削除する（おすすめ）
 
-作品を増やすときに HTML 一覧を編集する必要はありません。**① JSON に追記 → ② 詳細ページをコピー → ③ 画像を置く** の3ステップです。
+JSON や HTML を手で編集せず、**フォームの入力だけ**で運用できます。
+
+### 初回のみ
+1. 上の「ローカルでの起動方法」でサイトを開く（Live Server など）。
+2. ブラウザ（**Chrome / Edge**）で `http://localhost:xxxx/admin/` を開く。
+3. 「サイトのフォルダを選ぶ」で、`index.html` と `data` フォルダがある **このサイトのフォルダ**を選び、書き込みを許可する。
+   - 2回目以降は「前回のフォルダに再接続」を押すだけです。
+
+### 作品を追加・編集・削除
+- **WORKS** タブ → 「＋ 作品を登録」。必須項目（赤紫のラベル）を入力し、画像を選んで「保存する」。
+  - 作品ID・JSON・詳細ページ（`works/作品ID.html`）・画像は**自動で作成**されます。
+  - 画像はどんなサイズでも選べます（16:9に切り抜き、WebPに自動変換・圧縮して保存）。
+  - 空欄にした項目（制作目的・スクリーンショットなど）は、詳細ページで自動的に非表示になります。
+- 一覧の「編集」「削除」で修正・削除。削除すると詳細ページと、他で使われていない画像も一緒に消えます。
+- 最初に入っているサンプル作品・サンプル記事も、一覧の「削除」で消せます。
+
+### 記事（BLOG）を追加・編集・削除
+- **BLOG** タブ → 「＋ 記事を登録」。本文は簡単な記法（`## 見出し`、`- 箇条書き` など。フォーム内に書き方あり）で書けます。画像は「画像を挿入…」から。
+- 記事ID・記事ページ（`blog/記事ID.html`）・`posts.json` は自動で作成されます。
+
+### 保存したら：GitHub Desktop でコミット
+保存すると、画面の下に **「GitHub にコミットするファイル」** の一覧（NEW=追加 / EDIT=変更 / DELETE=削除）と、**コミットメッセージ案**が出ます。
+1. **GitHub Desktop** を開く（左上のリポジトリがこのサイトのものか確認）
+2. 左の **Changes** に同じファイルが並ぶ → すべてチェックされていることを確認
+3. **Summary** にメッセージ案を貼り付け → **Commit to main**
+4. **Push origin** → 1〜2分後に公開サイトへ反映
+
+> 管理画面の変更は、お使いのパソコンのフォルダにだけ書き込まれます。Push するまで公開サイトには影響しません。
+> 間違えて保存しても、GitHub Desktop の Changes 画面で個別に取り消せます（元のファイルはGitに残っています）。
+> `admin/` フォルダも公開されますが、フォルダを選ぶ許可がなければ何も操作できません。不要なら `admin/` を公開しない運用も可能です。
+
+## 3'. （上級者向け）JSONを直接編集して作品を追加する
+管理画面を使わずに手で編集する場合の方法です。
 
 ### ① `data/works.json` に1件追加
 ```json
@@ -88,7 +120,7 @@ var SITE = {
 > ジャンルの表示名や種類を変えたい場合は `js/works.js` 先頭の `CONFIG` を編集します。
 
 ### ② 詳細ページをコピー
-`works/_template.html` を `works/my-game.html` としてコピーし、`<body>` の2か所を書き換えます。
+`works/_template.html` を `works/my-game.html` としてコピーし、`{{CATEGORY}}` と `{{WORK_ID}}` の2か所を書き換えます。
 ```html
 <body data-page="work" data-category="games" data-work-id="my-game" data-root="../">
 ```
@@ -97,8 +129,8 @@ var SITE = {
 ### ③ 画像を置く
 `assets/images/games/my-game.jpg`（1200×675）を配置。完了です。一覧・HOME・詳細ページに自動反映されます。
 
-## 4. ブログ記事の追加方法
-1. `blog/_template.html` を `blog/記事ID.html` にコピーし、タイトル・日付・本文を書き換え
+## 4. （上級者向け）ブログ記事を手で追加する
+1. `blog/_template.html` を `blog/記事ID.html` にコピーし、`{{TITLE}}` などの `{{...}}` 部分を書き換え
 2. `data/posts.json` に追記
 ```json
 { "id": "my-post", "title": "記事タイトル", "date": "2026-12-20", "category": "制作記録",
@@ -106,6 +138,8 @@ var SITE = {
 ```
 
 ## 5. 画像の差し替え方法
+管理画面の「編集」で画像を選び直して保存するのが簡単です（サイズ変換も自動）。手動で差し替える場合は次のとおりです。
+
 **同じファイル名で上書き**するか、JSON の `thumbnail` のパスを変更します。サイズ・配置先の一覧は
 [`assets/images/IMAGE_SPEC.md`](assets/images/IMAGE_SPEC.md) を参照してください。
 画像がない／パスが間違っている場合は「NO IMAGE」のプレースホルダーが表示され、レイアウトは崩れません。
@@ -138,6 +172,7 @@ digital-playground/
 ├── pages/                     games / applications / experiments / blog / about / contact
 ├── works/                     作品詳細（_template.html をコピーして追加）
 ├── blog/                      ブログ記事（_template.html をコピーして追加）
+├── admin/                     管理画面（フォームで作品・記事を管理）
 ├── css/   variables(色・余白) / common / home / gallery / detail
 ├── js/    main(設定・共通) / navigation(ヘッダー・フッター) / works(作品) / blog(記事)
 ├── data/  works.json / posts.json
@@ -147,6 +182,7 @@ digital-playground/
 - ヘッダー／フッターは `js/navigation.js` が全ページに共通描画します（メニュー項目の変更は `NAV` 配列のみ）。
 
 ## 8. 設計書からの追加・補足事項
+- `admin/`（管理画面）を追加。ローカルのフォルダへ書き込むだけで、サーバー・外部サービス・APIは使いません（設計書の制約内）。
 - `data/posts.json`・`js/blog.js`・`blog/` を追加（ブログ一覧とHOMEの制作記録をJSON管理にするため。記事本文は設計書どおり静的HTML）。
 - `works.json` に任意項目（`overview` `purpose` `features` `screenshots` `highlights` `roadmap` `mainImage` `sample`）を追加。基本形式は設計書のままです。
 - 設計書のサンプル作品 `world-history-quiz` は「サンプル」として `SAMPLE` バッジ付きで収録。実在する作品としては扱っていません。
